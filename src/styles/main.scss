@@ -1,1 +1,9 @@
-// TODO: Add styles as per the requirement
+@use './base/normalize';
+@use './vendors/icomoon';
+@use './base/fonts';
+@use './layouts/navbar';
+@use './abstract/mixins';
+
+.icomoon-button {
+    @include mixins.button-reset;
+}

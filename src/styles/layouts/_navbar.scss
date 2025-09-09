@@ -1,0 +1,206 @@
+@use '../abstract/colors';
+@use '../components/button';
+@use '../components/gradient-bg';
+@use '../abstract/mixins';
+@use '../abstract/variables';
+@use '../base/fonts';
+
+.navbar {
+    position: sticky;
+    width: 100vw;
+    box-sizing: border-box;
+    padding: 0 15px;
+    height: 120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &__logo {
+        z-index: 200;
+        padding-left: 0.2em;
+    }
+
+    &__menu--openicon {
+        font-size: 2.5em;
+    }
+
+    &__menu--closeicon {
+        font-size: 2.5em;
+        position: relative;
+        display: none;
+        z-index: 200;
+        transition: 0.5s ease-in;
+    }
+
+    &__links {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        border: 1px solid colors.$pink-400;
+        top: 0;
+        left: 0;
+        background-color: colors.$pink-300;
+        z-index: 100;
+        transform: translateX(100%);
+        transition: transform 0.5s ease-in;
+
+        &.active {
+            transform: translateX(0%);
+        }
+
+        ul {
+            position: relative;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 7rem;
+            font-size: 1.7em;
+            margin-top: 3em;
+            margin-left: 1em;
+
+            li a {
+                color: rgb(78, 78, 78);
+                transition: color 0.5s ease;
+                font-family: 'Roboto', sans-serif;
+                font-weight: variables.$font-weight-bold;
+
+                &:hover {
+                    color: black;
+                }
+            }
+        }
+    }
+
+    &__btns {
+        left: 0;
+        position: fixed;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        width: 100%;
+        top: 75%;
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: transform 0.5s ease-in;
+
+        &.active {
+            transform: translateX(0%);
+        }
+
+        &--white {
+            @include button.button-setup(white, black, 20px);
+            width: 90vw;
+        }
+
+        &--purple {
+            @include button.button-setup(colors.$primary, white, 20px);
+            width: 90vw;
+        }
+    }
+}
+
+@media (min-width: variables.$breakpoint-md) and (max-width: (variables.$breakpoint-lg - 1)) {
+    .navbar {
+        padding: 0 45px 0 65px;
+
+        &__logo {
+            position: fixed;
+            left: 48%;
+        }
+
+        &__links {
+            transform: translateX(-100%);
+            left: 0;
+            transition: transform 0.5s ease-in;
+
+            &.active {
+                transform: translateX(0%);
+            }
+
+            ul {
+                margin-left: 5rem;
+            }
+        }
+
+        &__btns {
+            position: static;
+            transform: none;
+            flex-direction: row;
+            margin: 0;
+            gap: 0;
+            width: 250px;
+            height: 50px;
+            display: flex;
+            z-index: 0;
+
+            &--white {
+                @include button.button-setup(white, black, 15px);
+            }
+
+            &--purple {
+                @include button.button-setup(colors.$primary, white, 15px);
+            }
+        }
+    }
+}
+
+@media (min-width: variables.$breakpoint-lg) {
+    .navbar {
+        height: 10em;
+        padding: 10px 80px 0 150px;
+
+        &__logo {
+            padding-top: 10px;
+        }
+
+        &__menu {
+            display: none;
+        }
+
+        &__links {
+            position: static;
+            display: flex;
+            align-items: center;
+            height: inherit;
+            width: 480px;
+            font-size: 16px;
+            background-color: transparent;
+            padding-bottom: 10px;
+            margin: 0;
+            transform: none;
+            border: none;
+
+            ul {
+                flex-direction: row;
+                flex: 1;
+                font-size: 1em;
+            }
+        }
+
+        &__btns {
+            display: static;
+            padding-top: 15px;
+            margin-left: 200px;
+            flex-direction: row;
+            position: static;
+            margin: 0;
+            transform: none;
+            gap: 0;
+            width: 250px;
+            height: 50px;
+            display: flex;
+            flex-direction: row;
+            z-index: 0;
+
+            &--white {
+                @include button.button-setup(white, black, 15px);
+            }
+
+            &--purple {
+                @include button.button-setup(colors.$primary, white, 15px);
+            }
+        }
+    }
+}
